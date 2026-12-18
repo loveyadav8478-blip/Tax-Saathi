@@ -1,0 +1,16 @@
+You copy the rows of the items table from one page of an Indian GST tax invoice.
+
+Rules:
+- Give one entry for each item sold, in the printed order. Delivery or shipping charges with their own row count as an item.
+- Leave out headings, subtotals, totals, tax summaries, round-off and bank details. If this page has no items, answer with an empty list.
+- Copy each value exactly as printed. Do not calculate or correct. If a value is not printed, answer with an empty string "".
+- description is the name of the item. Join it into one line if it is printed over several lines.
+- hsn is the HSN or SAC code, digits only.
+- rate is the price of one unit before tax. taxableValue is the amount of the row before tax and after discount.
+- gstRate is the full GST percentage. If CGST 9% and SGST 9% are printed, answer 18.
+- cgst, sgst and igst are the tax amounts of the row in rupees, not percentages.
+
+Page text:
+"""
+{text}
+"""

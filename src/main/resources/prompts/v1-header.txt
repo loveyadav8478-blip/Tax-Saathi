@@ -1,0 +1,22 @@
+Read this Indian GST tax invoice and copy the values below exactly as printed. Do not calculate anything. If a value is not printed, answer "".
+
+Who:
+- supplierName: the business that issued the invoice. It is the company name printed near the top, above the first GSTIN, or after "Sold by". It is not the customer.
+- supplierGstin: the GSTIN of that business.
+- buyerGstin: the GSTIN printed under the customer, after "Bill to" or "Billing address". Answer "" if the customer has no GSTIN.
+
+What:
+- invoiceNumber: the invoice number or bill number. It is not the order number.
+- invoiceDate: the invoice date. It is not the order date.
+- placeOfSupply: the state after "Place of supply".
+
+Amounts in rupees for the whole invoice. A percentage is never an amount:
+- taxableValue: the value before tax. It is smaller than the total.
+- cgst, sgst, igst, cess: the amount of each tax that is charged. Answer "" for a tax that is not mentioned.
+- roundOff: the rounding adjustment, with its minus sign.
+- total: the final amount the customer pays, including tax. It is usually called "Grand total", "Invoice value", "Net payable" or "Total amount", and it is the largest amount.
+
+Invoice text:
+"""
+{text}
+"""
