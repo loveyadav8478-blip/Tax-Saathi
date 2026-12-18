@@ -1,0 +1,80 @@
+% Build: pdflatex architecture.tex && pdftocairo -png -r 280 -singlefile architecture.pdf architecture
+\documentclass[11pt,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,backgrounds,calc}
+\definecolor{cloth}{HTML}{6B1730}
+\definecolor{inkblue}{HTML}{1F4E9E}
+\definecolor{warn}{HTML}{B23C08}
+\definecolor{good}{HTML}{0C7048}
+\begin{document}
+\begin{tikzpicture}[
+  >={Stealth[length=2.6mm]}, line width=.65pt,
+  box/.style={draw, rounded corners=2.5pt, align=center, minimum height=15mm, text width=#1, inner sep=4pt},
+  box/.default=32mm,
+  group/.style={draw=black!55, dashed, rounded corners=5pt, inner xsep=8pt, inner ysep=9pt},
+  tag/.style={font=\bfseries, text=black!75},
+  lab/.style={font=\small\itshape, text=black!70, align=center},
+  sub/.style={font=\small}]
+
+% --- input
+\foreach \i in {2,1,0} \draw[fill=white] ($(0,0)+(\i*1.1mm,\i*1.1mm)$) rectangle ++(17mm,23mm);
+\foreach \y in {18.5,15.5} \draw[black!60] (2.5mm,\y mm) -- ++(8mm,0);
+\foreach \y in {11,8.5,6,3.5} \draw[black!35] (2.5mm,\y mm) -- ++(12mm,0);
+\coordinate (pdfE) at (19.2mm,11.5mm);
+\node[align=center, below=1mm] at (9.5mm,0) {Supplier PDFs\\[-1pt]\small one month};
+
+% --- reading
+\node[box=36mm, fill=inkblue!9] (text) at (53mm,11.5mm) {\textbf{Text and layout}\\[1pt]\small PDFBox};
+\node[box=38mm, fill=inkblue!18, right=12mm of text] (llm) {\textbf{Local model}\\[1pt]\small Ollama};
+\node[box=54mm, fill=inkblue!9, right=15mm of llm] (ground) {\textbf{Compare with the PDF}\\[1pt]\small is each value printed there?};
+\begin{scope}[on background layer]\node[group, fill=inkblue!3, fit=(text)(llm)(ground)] (gread) {};\end{scope}
+\node[tag, anchor=south west] at (gread.north west) {(a) Read};
+
+% --- checking
+\node[box=54mm, fill=cloth!10, below=23mm of ground, minimum height=34mm] (rules) {\textbf{GST rules}\\[4pt]\small
+  \begin{tabular}{@{}l@{}}
+  GSTIN check digit, buyer, date\\[1.5pt]
+  $\text{quantity}\times\text{rate}=\text{value}$\\[1.5pt]
+  $\text{CGST}+\text{SGST}$ \ or \ $\text{IGST}$\\[1.5pt]
+  $\sum\text{items}+\text{tax}=\text{total}$\\[1.5pt]
+  not already in the register
+  \end{tabular}};
+\node[draw, diamond, aspect=1.5, align=center, inner sep=1pt, fill=cloth!5] (ok) at (llm |- rules) {all rules\\[-1pt]pass?};
+\begin{scope}[on background layer]\node[group, fill=cloth!2, fit=(rules)(ok)] (gcheck) {};\end{scope}
+\node[tag, anchor=south west] at (gcheck.north west) {(b) Check};
+
+% --- refused
+\node[box=36mm, fill=black!6, minimum height=13mm] (refuse) at (text |- rules) {\textbf{Refused}\\[1pt]\small with the reason};
+
+% --- people
+\node[box=38mm, fill=good!13] (approve) at ($(ok |- rules.south)+(0,-27mm)$) {\textbf{Clean}\\[1pt]\small a person approves};
+\node[box=54mm, fill=warn!13] (fix) at (rules |- approve) {\textbf{Needs review}\\[1pt]\small a person corrects};
+\begin{scope}[on background layer]\node[group, fill=good!3, fit=(approve)(fix)] (gdecide) {};\end{scope}
+\node[tag, anchor=south west] at (gdecide.north west) {(c) Decide};
+\node[box=36mm, fill=good!22] (xlsx) at (text |- approve) {\textbf{Purchase register}\\[1pt]\small Excel};
+
+% --- storage
+\node[draw, rounded corners=2.5pt, fill=black!5, align=center, minimum height=11mm, inner sep=4pt,
+  fit={($(xlsx.west |- gdecide.south)+(0,-9mm)$) ($(fix.east |- gdecide.south)+(0,-20mm)$)}] (db) {};
+\node at (db) {\textbf{PostgreSQL}\quad\small job queue, unchanged model answers, corrections beside the first value, approvals};
+
+% --- arrows
+\draw[->] (pdfE) -- (text);
+\draw[->] (text) -- (llm);
+\draw[->] (llm) -- node[above, lab] {JSON} (ground);
+\draw[->] (text) -- node[right, lab, align=left, pos=.45] {scan or\\[-2pt]credit note} (refuse);
+\draw[->] (ground) -- node[right, lab, pos=.53] {values and doubts} (rules);
+\draw[->] (rules) -- (ok);
+\draw[->] (ok) -- node[right, lab, pos=.82] {yes} (approve);
+\draw[->] (ok.south) -- ++(0,-15mm) -| node[below, lab, pos=.25] {no} ([xshift=-19mm]fix.north);
+\draw[->, dashed] ([xshift=8mm]fix.north) -- node[right, lab, pos=.36] {check again} ([xshift=8mm]rules.south);
+\draw[->] (approve) -- (xlsx);
+\draw[<->, black!55] (gdecide.south) -- (gdecide.south |- db.north);
+
+\begin{scope}[on background layer]
+\coordinate (tl) at (-2mm,30mm);
+\node[draw=black!30, rounded corners=6pt, fit=(tl)(gread)(gcheck)(gdecide)(db), inner xsep=9pt, inner ysep=12pt] (pc) {};\end{scope}
+\node[anchor=north east, lab, yshift=-1mm] at (pc.south east) {Everything runs on one computer. No internet connection is needed.};
+\end{tikzpicture}
+\end{document}

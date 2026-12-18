@@ -42,18 +42,7 @@ A language model can read an invoice, but it also misreads some, and nothing in 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[PDF] --> B[Text and layout<br>PDFBox]
-    B --> C[Local model<br>Ollama]
-    C --> D[Compare with<br>the PDF text]
-    D --> E[GST rules]
-    E -->|all pass| F[Clean]
-    E -->|any fails| G[Needs review]
-    F --> H[Person approves]
-    G --> I[Person corrects] --> E
-    H --> J[Excel register]
-```
+<p align="center"><img src="docs/media/architecture.png" width="860" alt="Architecture: the text of each PDF goes to a local model, its answer is compared with the PDF, GST rules check it, and a person approves or corrects it before it reaches the Excel register."></p>
 
 1. Uploads go into a job queue in PostgreSQL, so a crash or restart loses nothing.
 2. The model fills a fixed JSON schema. Its raw answer is stored, and a database trigger blocks any change to it.
