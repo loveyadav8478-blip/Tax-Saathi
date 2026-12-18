@@ -11,8 +11,8 @@
 
 Tax Saathi turns a month of supplier PDFs into a checked GST purchase register. It is built for Indian CA firms and runs on one computer, so client invoices are never uploaded anywhere.
 
-<p align="center"><a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" alt="Invoices are read, a supplier's mistake is flagged, and a misread quantity is corrected" width="800"></a></p>
-<p align="center"><a href="docs/media/demo.mp4"><b>Watch the full demo</b></a> (87 seconds, with sound)</p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/nikz055/Tax-Saathi@main/docs/media/demo.mp4"><img src="docs/media/demo.gif" alt="Invoices are read, a supplier's mistake is flagged, and a misread quantity is corrected" width="800"></a></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/nikz055/Tax-Saathi@main/docs/media/demo.mp4"><b>Watch the full demo</b></a></p>
 
 ## The problem
 
