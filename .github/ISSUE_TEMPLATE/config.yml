@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/nikz055/Tax-Saathi/security/advisories/new
+    about: Opens a private report that only the maintainer can read.
+  - name: Ask a question
+    url: https://github.com/nikz055/Tax-Saathi/discussions
+    about: For help with setup, or to talk an idea through first.

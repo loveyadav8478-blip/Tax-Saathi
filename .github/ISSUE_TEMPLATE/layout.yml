@@ -1,0 +1,44 @@
+name: An invoice layout that is read wrongly
+description: The app misreads, or wrongly refuses, a certain kind of invoice
+labels: [invoice layout]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach the real invoice or a screenshot of it.** Describe where things are on the page, or make the same layout with invented values.
+  - type: textarea
+    id: layout
+    attributes:
+      label: How is the invoice laid out?
+      placeholder: The item table has no borders, and the GST rate is printed under each amount.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Which values were wrong, and how?
+      placeholder: Quantity 12 was read as 18. The rate and the total were right.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: What did the app say about it?
+      options:
+        - Clean, although a value was wrong
+        - Needs review
+        - Not supported
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: qwen3.5:4b
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: This report holds no data from a real invoice.
+          required: true

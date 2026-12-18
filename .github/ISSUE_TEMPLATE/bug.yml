@@ -1,0 +1,39 @@
+name: Something does not work
+description: An error, a wrong value, or a screen that misbehaves
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach a real invoice or a screenshot of one.** Issues are public, and invoices hold names, addresses, GSTINs and phone numbers. Describe the invoice, or copy its layout with invented values.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      description: If it also happens in the demo (start.cmd demo), say so. That makes it much easier to fix.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Operating system and model
+      placeholder: Windows 11, qwen3.5:4b
+  - type: textarea
+    id: log
+    attributes:
+      label: Message from the app window
+      description: Remove names, GSTINs and file names of real clients first.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: This report holds no data from a real invoice.
+          required: true
