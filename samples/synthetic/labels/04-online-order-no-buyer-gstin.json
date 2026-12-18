@@ -1,0 +1,43 @@
+{
+  "supported": true,
+  "unsupportedReason": null,
+  "supplierGstin": "33EEEEE0000E1Z9",
+  "supplierName": "Fictional Online Retail",
+  "buyerGstin": null,
+  "invoiceNumber": "FOR-MAA4-118203",
+  "invoiceDate": "2026-12-02",
+  "placeOfSupply": "32",
+  "taxableValue": 287.29,
+  "cgst": 0,
+  "sgst": 0,
+  "igst": 51.71,
+  "cess": 0,
+  "roundOff": 0,
+  "total": 339,
+  "lines": [
+    {
+      "description": "USB-C charging cable, 1 m",
+      "hsnSac": "8544",
+      "quantity": 1,
+      "rate": 253.39,
+      "taxableValue": 253.39,
+      "gstRate": 18,
+      "cgst": 0,
+      "sgst": 0,
+      "igst": 45.61,
+      "cess": null
+    },
+    {
+      "description": "Shipping charges",
+      "hsnSac": "996812",
+      "quantity": 1,
+      "rate": 33.9,
+      "taxableValue": 33.9,
+      "gstRate": 18,
+      "cgst": 0,
+      "sgst": 0,
+      "igst": 6.1,
+      "cess": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "supported": true,
+  "unsupportedReason": null,
+  "supplierGstin": "32BBBBB0000B1Z2",
+  "supplierName": "Sample Backwater Electricals",
+  "buyerGstin": "32AAAAA0000A1ZB",
+  "invoiceNumber": "SBE/26-27/0142",
+  "invoiceDate": "2026-11-05",
+  "placeOfSupply": "32",
+  "taxableValue": 8341.5,
+  "cgst": 750.74,
+  "sgst": 750.74,
+  "igst": 0,
+  "cess": 0,
+  "roundOff": 0,
+  "total": 9842.98,
+  "lines": [
+    {
+      "description": "LED tube light, 20 W",
+      "hsnSac": "9405",
+      "quantity": 12,
+      "rate": 285,
+      "taxableValue": 3420,
+      "gstRate": 18,
+      "cgst": 307.8,
+      "sgst": 307.8,
+      "igst": 0,
+      "cess": null
+    },
+    {
+      "description": "Copper wire, 1.5 sq mm, 90 m coil",
+      "hsnSac": "8544",
+      "quantity": 3,
+      "rate": 1640.5,
+      "taxableValue": 4921.5,
+      "gstRate": 18,
+      "cgst": 442.94,
+      "sgst": 442.94,
+      "igst": 0,
+      "cess": null
+    }
+  ]
+}

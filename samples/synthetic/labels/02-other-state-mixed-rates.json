@@ -1,0 +1,55 @@
+{
+  "supported": true,
+  "unsupportedReason": null,
+  "supplierGstin": "29CCCCC0000C1ZG",
+  "supplierName": "Example Deccan Supplies",
+  "buyerGstin": "32AAAAA0000A1ZB",
+  "invoiceNumber": "EDS-2026-00871",
+  "invoiceDate": "2026-11-18",
+  "placeOfSupply": "32",
+  "taxableValue": 119397.5,
+  "cgst": 0,
+  "sgst": 0,
+  "igst": 20916.9,
+  "cess": 0,
+  "roundOff": -0.4,
+  "total": 140314,
+  "lines": [
+    {
+      "description": "Office chair, mesh back",
+      "hsnSac": "9401",
+      "quantity": 8,
+      "rate": 14350,
+      "taxableValue": 114800,
+      "gstRate": 18,
+      "cgst": 0,
+      "sgst": 0,
+      "igst": 20664,
+      "cess": null
+    },
+    {
+      "description": "Desk calendar 2027",
+      "hsnSac": "4910",
+      "quantity": 25,
+      "rate": 84.3,
+      "taxableValue": 2107.5,
+      "gstRate": 12,
+      "cgst": 0,
+      "sgst": 0,
+      "igst": 252.9,
+      "cess": null
+    },
+    {
+      "description": "Printed reference book",
+      "hsnSac": "4901",
+      "quantity": 6,
+      "rate": 415,
+      "taxableValue": 2490,
+      "gstRate": 0,
+      "cgst": 0,
+      "sgst": 0,
+      "igst": 0,
+      "cess": null
+    }
+  ]
+}
