@@ -1,0 +1,6 @@
+app:
+  storage-dir: target/test-files
+  worker:
+    # Tests call the worker themselves, so nothing happens at a surprising moment.
+    enabled: false
+    retry-delay: 0s

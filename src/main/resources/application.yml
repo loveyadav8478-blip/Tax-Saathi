@@ -1,0 +1,59 @@
+server:
+  # Only this machine can reach the app. There is no login in the MVP.
+  address: 127.0.0.1
+  port: 8080
+  tomcat:
+    # Tomcat allows only 50 files per upload by default.
+    max-part-count: 500
+
+spring:
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          # After an update, the browser must not keep the old screen.
+          no-cache: true
+  application:
+    name: invoice-processor
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/invoices}
+    username: ${DB_USER:invoices}
+    password: ${DB_PASSWORD:invoices}
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 500MB
+  http:
+    clients:
+      connect-timeout: 5s
+      # Without a GPU, a full page of items can take 20 minutes.
+      read-timeout: 40m
+  ai:
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+    retry:
+      # The job queue already retries a failed document.
+      max-attempts: 1
+
+app:
+  # Candidates for the benchmark. The status endpoint reports which are missing.
+  candidate-models:
+    - qwen3.5:4b
+    - granite4.2:3b
+    - phi4-mini
+  # Uploaded invoices. Git ignores this folder.
+  storage-dir: ${STORAGE_DIR:data/files}
+  worker:
+    enabled: true
+    max-attempts: 3
+    retry-delay: 10s
+  extraction:
+    # Any model that "ollama list" shows. Qwen led the benchmark of 18 December 2026, on only 7 invoices.
+    model: ${MODEL:qwen3.5:4b}
+    prompt-version: v2
+    force-gpu: true
+    context-tokens: 8192
+    max-answer-tokens: 5000

@@ -1,0 +1,14 @@
+target/
+node_modules/
+__pycache__/
+.idea/
+.vscode/
+*.iml
+.env
+
+# Real invoices contain personal data and must never be committed.
+/eval-data/
+/data/
+*.pdf
+!/samples/synthetic/**/*.pdf
+!/samples/demo/**/*.pdf

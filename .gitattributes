@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.pdf binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.woff2 binary
+samples/demo/files/** binary
+src/main/resources/static/assets/** -diff linguist-generated

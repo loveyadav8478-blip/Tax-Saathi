@@ -1,0 +1,21 @@
+# Development database only. Reachable from this machine alone.
+# Port 5433 avoids a clash with a PostgreSQL that is already installed on 5432.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: invoices
+      POSTGRES_USER: invoices
+      POSTGRES_PASSWORD: invoices
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - invoices-db:/var/lib/postgresql/data
+    # Lets "docker compose up --wait" return only when the database accepts connections.
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "invoices", "-d", "invoices"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  invoices-db:
