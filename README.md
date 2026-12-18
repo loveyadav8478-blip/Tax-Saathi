@@ -98,6 +98,10 @@ Seven invoices are too few to prove anything, and the prompts were tuned on the 
 - The start script is for Windows. On Linux or macOS, run `docker compose up -d --wait` and then `./mvnw spring-boot:run`.
 - It prepares a purchase register. It does not file returns or reconcile with GSTR-2B.
 
+## Contributing
+
+Start with the issues marked [good first issue](https://github.com/nikz055/Tax-Saathi/labels/good%20first%20issue). The demo and all tests run without a GPU or a model. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps. Please never attach a real invoice.
+
 ## Licence
 
 [MIT](LICENSE)
