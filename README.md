@@ -98,6 +98,10 @@ Seven invoices are too few to prove anything, and the prompts were tuned on the 
 - The start script is for Windows. On Linux or macOS, run `docker compose up -d --wait` and then `./mvnw spring-boot:run`.
 - It prepares a purchase register. It does not file returns or reconcile with GSTR-2B.
 
+## Licence
+
+[MIT](LICENSE)
+
 ## Credits
 
 The screen uses [Anek Latin](https://github.com/EkType/Anek) under the SIL Open Font License. All companies, GSTINs and invoices in `samples/` are invented.
