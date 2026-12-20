@@ -60,6 +60,7 @@ To look around with made-up data, which needs no model:
 git clone https://github.com/nikz055/Tax-Saathi.git
 cd Tax-Saathi
 .\start.cmd demo
+./start.sh demo         # Linux and macOS
 ```
 
 Open http://localhost:8080 when the window shows `Started InvoiceProcessorApplication`.
@@ -69,6 +70,7 @@ To read your own invoices:
 ```
 ollama pull qwen3.5:4b
 .\start.cmd
+./start.sh              # Linux and macOS
 ```
 
 [Using Tax Saathi](docs/usage.md) covers reviewing, exporting and settings.
@@ -95,7 +97,7 @@ Seven invoices are too few to prove anything, and the prompts were tuned on the 
 
 - Scanned invoices are refused, because there is no OCR yet.
 - The app has no login. It accepts connections only from the computer it runs on.
-- The start script is for Windows. On Linux or macOS, run `docker compose up -d --wait` and then `./mvnw spring-boot:run`.
+- `start.cmd` is for Windows; use `./start.sh` (or `./start.sh demo`) on Linux and macOS.
 - It prepares a purchase register. It does not file returns or reconcile with GSTR-2B.
 
 ## Contributing
