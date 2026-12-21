@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 MODE="${1:-}"
-if [[ -n "$MODE" && "${MODE,,}" != "demo" ]]; then
+if [[ -n "$MODE" && "$MODE" != "demo" ]]; then
   echo "Usage: ./start.sh [demo]" >&2
   exit 1
 fi
@@ -44,7 +44,7 @@ if ! docker compose up -d --wait; then
   exit 1
 fi
 
-if [[ "${MODE,,}" == "demo" ]]; then
+if [[ "$MODE" == "demo" ]]; then
   echo "Loading the made-up data..."
   docker compose exec -T postgres psql -q -U invoices -d postgres \
     -c "DROP DATABASE IF EXISTS invoices_demo WITH (FORCE)" \
@@ -55,6 +55,7 @@ if [[ "${MODE,,}" == "demo" ]]; then
     exit 1
   fi
 
+  rm -rf data/demo-files
   mkdir -p data/demo-files
   if ! cp -R samples/demo/files/. data/demo-files/; then
     echo "The made-up PDFs could not be copied." >&2
